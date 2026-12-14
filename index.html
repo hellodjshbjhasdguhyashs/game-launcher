@@ -43,15 +43,46 @@
   <script>
     const launcherURL = "https://hellodjshbjhasdguhyashs.github.io/game/";
 
-    document.getElementById("launch").addEventListener("click", () => {
-      const gameTab = window.open("about:blank", "_blank");
+document.getElementById("launch").addEventListener("click", () => {
+  const gameTab = window.open("about:blank", "_blank");
 
-if (gameTab) {
+  if (!gameTab) {
+    document.getElementById("status").textContent =
+      "The browser blocked the new tab. Allow pop-ups and try again.";
+    return;
+  }
+
+  gameTab.document.open();
+  gameTab.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Loading...</title>
+      <style>
+        body {
+          margin: 0;
+          background: #111;
+          color: white;
+          font-family: Arial, sans-serif;
+          display: grid;
+          place-items: center;
+          height: 100vh;
+        }
+      </style>
+    </head>
+    <body>
+      <h2>Loading launcher...</h2>
+    </body>
+    </html>
+  `);
+  gameTab.document.close();
+
   setTimeout(() => {
-    gameTab.location.href = launcherURL;
+    if (!gameTab.closed) {
+      gameTab.location.replace(launcherURL);
+    }
   }, 2000);
-  return;
-}
+});
 
       if (!gameTab) {
         document.getElementById("status").textContent =
