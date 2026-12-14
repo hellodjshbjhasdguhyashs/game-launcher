@@ -46,6 +46,13 @@
     document.getElementById("launch").addEventListener("click", () => {
       const gameTab = window.open("about:blank", "_blank");
 
+if (gameTab) {
+  setTimeout(() => {
+    gameTab.location.href = launcherURL;
+  }, 2000);
+  return;
+}
+
       if (!gameTab) {
         document.getElementById("status").textContent =
           "The browser blocked the new tab. Allow pop-ups for this site and try again.";
